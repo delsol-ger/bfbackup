@@ -13,7 +13,7 @@ ARG TARGETOS TARGETARCH TARGETVARIANT
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH GOARM=${TARGETVARIANT#v} \
     go build -trimpath -ldflags "-s -w ${VERSION:+-X main.version=${VERSION}}" -o /out/bfbackup ./cmd/bfbackup
 
-FROM alpine:3.22
+FROM alpine:3.24
 ARG VERSION=
 LABEL org.opencontainers.image.title="BFBackup" \
       org.opencontainers.image.description="Incremental backups between Unraid (or any Linux) servers, stored as plain files" \
